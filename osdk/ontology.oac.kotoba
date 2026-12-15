@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-licensed-operator
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.licensedoperatordeferral.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-licensed-operator")
+  (:iri-base "https://itonami.cloud/ns/licensed-operator-deferral#")
+
+  (class :licensed-operator-deferral/LicenseeRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:licensed-operator-deferral/DomainGovernedArtifact])
+    (:primary-key :licensed-operator-deferral/entityId)
+    (:required [:licensed-operator-deferral/entityId :licensed-operator-deferral/licenseeName :licensed-operator-deferral/qualificationVerified :licensed-operator-deferral/jurisdictionCode :licensed-operator-deferral/lastVerifiedAt :licensed-operator-deferral/catalogEntryId])
+    (:invariant "qualificationVerified must be false until lastVerifiedAt is set and a verification source is recorded.")
+    (:meaning "Enforces that a licensee record cannot be marked as verified without a prior qualification check."))
+
+  (class :licensed-operator-deferral/SectorProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:licensed-operator-deferral/DomainGovernedArtifact])
+    (:primary-key :licensed-operator-deferral/sectorId)
+    (:required [:licensed-operator-deferral/sectorId :licensed-operator-deferral/sectorLabel :licensed-operator-deferral/requiresNominalLicense :licensed-operator-deferral/deferralEligible :licensed-operator-deferral/regulatoryBody :licensed-operator-deferral/evaluationId :licensed-operator-deferral/catalogEntryId])
+    (:invariant "deferralEligible must be false unless at least one CatalogEntry exists for the sector with a matching jurisdiction.")
+    (:meaning "Ensures that a sector cannot be flagged as deferral-eligible without a corresponding catalog entry."))
+
+  (class :licensed-operator-deferral/DeferralVerdict
+    (:extends [:kotoba/Resource])
+    (:implements [:licensed-operator-deferral/DomainGovernedArtifact])
+    (:primary-key :licensed-operator-deferral/verdictId)
+    (:required [:licensed-operator-deferral/verdictId :licensed-operator-deferral/verdictCode :licensed-operator-deferral/citedAuthority :licensed-operator-deferral/confidenceScore :licensed-operator-deferral/evaluatedAt :licensed-operator-deferral/evaluationId])
+    (:invariant "citedAuthority must be a non-empty string for any DeferralVerdict with verdictCode of DEFER or HOLD.")
+    (:meaning "Guarantees that every deferral verdict carries a cited authority."))
+
+  (class :licensed-operator-deferral/GateEvaluation
+    (:extends [:kotoba/Resource])
+    (:implements [:licensed-operator-deferral/DomainGovernedArtifact])
+    (:primary-key :licensed-operator-deferral/evaluationId)
+    (:required [:licensed-operator-deferral/evaluationId :licensed-operator-deferral/jurisdictionCode :licensed-operator-deferral/sectorId :licensed-operator-deferral/licenseeId :licensed-operator-deferral/passed :licensed-operator-deferral/evaluatedAt :licensed-operator-deferral/entityId])
+    (:invariant "licenseeId, sectorId, and jurisdictionCode must all be non-null and non-empty for a GateEvaluation to be considered complete.")
+    (:meaning "Requires that a gate evaluation references exactly one licensee, one sector, and one jurisdiction."))
+
+  (class :licensed-operator-deferral/CatalogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:licensed-operator-deferral/DomainGovernedArtifact])
+    (:primary-key :licensed-operator-deferral/catalogEntryId)
+    (:required [:licensed-operator-deferral/catalogEntryId :licensed-operator-deferral/jurisdictionCode :licensed-operator-deferral/sectorId :licensed-operator-deferral/factText :licensed-operator-deferral/sourceCitation])
+    (:invariant "sourceCitation must be a non-empty string for any CatalogEntry.")
+    (:meaning "Ensures that every catalog entry is traceable to a source."))
+
+  (relation :licensed-operator-deferral/licenseeEvaluatedIn
+    (:from :licensed-operator-deferral/LicenseeRecord)
+    (:to :licensed-operator-deferral/GateEvaluation)
+    (:foreign-key :licensed-operator-deferral/entityId))
+
+  (relation :licensed-operator-deferral/evaluationCoversSector
+    (:from :licensed-operator-deferral/GateEvaluation)
+    (:to :licensed-operator-deferral/SectorProfile)
+    (:foreign-key :licensed-operator-deferral/evaluationId))
+
+  (relation :licensed-operator-deferral/evaluationProducesVerdict
+    (:from :licensed-operator-deferral/GateEvaluation)
+    (:to :licensed-operator-deferral/DeferralVerdict)
+    (:foreign-key :licensed-operator-deferral/evaluationId))
+
+  (relation :licensed-operator-deferral/catalogEntryForSector
+    (:from :licensed-operator-deferral/CatalogEntry)
+    (:to :licensed-operator-deferral/SectorProfile)
+    (:foreign-key :licensed-operator-deferral/catalogEntryId))
+
+  (relation :licensed-operator-deferral/catalogEntryForJurisdiction
+    (:from :licensed-operator-deferral/CatalogEntry)
+    (:to :licensed-operator-deferral/LicenseeRecord)
+    (:foreign-key :licensed-operator-deferral/catalogEntryId))
+
+  (action :licensed-operator-deferral/verify-licensee-qualification
+    (:target :licensed-operator-deferral/LicenseeRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a licensee record as qualification-verified after independent review."))
+
+  (action :licensed-operator-deferral/run-deferral-gate
+    (:target :licensed-operator-deferral/GateEvaluation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes the deferral gate evaluation for a licensee-sector-jurisdiction combination."))
+
+  (action :licensed-operator-deferral/record-cited-verdict
+    (:target :licensed-operator-deferral/DeferralVerdict)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Attaches a cited verdict with authority reference to a gate evaluation."))
+
+  (action :licensed-operator-deferral/register-catalog-fact
+    (:target :licensed-operator-deferral/CatalogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adds a new regulatory fact to the jurisdiction-fact catalog for a given jurisdiction and sector."))
+
+  (action :licensed-operator-deferral/flag-sector-deferral-ineligible
+    (:target :licensed-operator-deferral/SectorProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a sector profile as not eligible for deferral to a licensed third party."))
+
+)
