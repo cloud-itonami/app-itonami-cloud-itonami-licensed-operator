@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GateEvaluation } from './GateEvaluation.js';
-import type { CatalogEntry } from './CatalogEntry.js';
+import type { LicensedOperatorSchemeEntry } from './LicensedOperatorSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace LicenseeRecord {
+export namespace LicensedOperatorReceipt {
   export type PropertyKeys =
-    | 'catalogEntryId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'jurisdictionCode'
-    | 'lastVerifiedAt'
-    | 'licenseeName'
-    | 'qualificationVerified'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly catalogEntry: $SingleLinkAccessor<CatalogEntry>;
-    readonly evaluations: GateEvaluation.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<LicensedOperatorSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CatalogEntryId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly catalogEntryId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace LicenseeRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +70,39 @@ export namespace LicenseeRecord {
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jurisdictionCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastVerifiedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly lastVerifiedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'LicenseeName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly licenseeName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QualificationVerified'
+     *   display name: 'RootCid'
      */
-    readonly qualificationVerified: $PropType['boolean'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace LicenseeRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<LicenseeRecord, LicenseeRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<LicensedOperatorReceipt, LicensedOperatorReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LicenseeRecord.Props = keyof LicenseeRecord.Props,
-  > = $Osdk.Instance<LicenseeRecord, OPTIONS, K>;
+    K extends keyof LicensedOperatorReceipt.Props = keyof LicensedOperatorReceipt.Props,
+  > = $Osdk.Instance<LicensedOperatorReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LicenseeRecord.Props = keyof LicenseeRecord.Props,
+    K extends keyof LicensedOperatorReceipt.Props = keyof LicensedOperatorReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface LicenseeRecord extends $ObjectTypeDefinition {
+export interface LicensedOperatorReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'LicenseeRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'LicensedOperatorReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: LicenseeRecord.ObjectSet;
-    props: LicenseeRecord.Props;
-    linksType: LicenseeRecord.Links;
-    strictProps: LicenseeRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'LicenseeRecord';
-    description: 'A third party that holds a valid license or qualification for a regulated sector, verified through the deferral gate.';
-    displayName: 'Licensee Record';
+    objectSet: LicensedOperatorReceipt.ObjectSet;
+    props: LicensedOperatorReceipt.Props;
+    linksType: LicensedOperatorReceipt.Links;
+    strictProps: LicensedOperatorReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'LicensedOperatorReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for LICENSED-OPERATOR.';
+    displayName: 'LICENSED-OPERATOR Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface LicenseeRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      catalogEntry: $ObjectMetadata.Link<CatalogEntry, false>;
-      evaluations: $ObjectMetadata.Link<GateEvaluation, true>;
+      schemeEntry: $ObjectMetadata.Link<LicensedOperatorSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CatalogEntryId'
+       *   display name: 'CanonicalTargetId'
        */
-      catalogEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface LicenseeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +205,39 @@ export interface LicenseeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionCode'
+       *   display name: 'OntologyVerificationState'
        */
-      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastVerifiedAt'
+       *   display name: 'ReceiptId'
        */
-      lastVerifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenseeName'
+       *   display name: 'RepositoryAnchorId'
        */
-      licenseeName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QualificationVerified'
+       *   display name: 'RootCid'
        */
-      qualificationVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface LicenseeRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.LicenseeRecord';
+    rid: 'ri.LicensedOperatorReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const LicenseeRecord = {
+export const LicensedOperatorReceipt = {
   type: 'object',
-  apiName: 'LicenseeRecord',
+  apiName: 'LicensedOperatorReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.LicenseeRecord',
+    rid: 'ri.LicensedOperatorReceipt',
   },
-} satisfies LicenseeRecord & { internalDoNotUseMetadata: { rid: string } } as LicenseeRecord;
+} satisfies LicensedOperatorReceipt & { internalDoNotUseMetadata: { rid: string } } as LicensedOperatorReceipt;
