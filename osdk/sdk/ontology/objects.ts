@@ -1,5 +1,6 @@
-export { CatalogEntry } from './objects/CatalogEntry.js';
-export { DeferralVerdict } from './objects/DeferralVerdict.js';
-export { GateEvaluation } from './objects/GateEvaluation.js';
-export { LicenseeRecord } from './objects/LicenseeRecord.js';
-export { SectorProfile } from './objects/SectorProfile.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { LicensedOperatorConceptNode } from './objects/LicensedOperatorConceptNode.js';
+export { LicensedOperatorCrosswalkEdge } from './objects/LicensedOperatorCrosswalkEdge.js';
+export { LicensedOperatorReceipt } from './objects/LicensedOperatorReceipt.js';
+export { LicensedOperatorSchemeEntry } from './objects/LicensedOperatorSchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

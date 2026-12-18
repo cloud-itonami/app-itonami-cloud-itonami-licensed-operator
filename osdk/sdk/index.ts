@@ -1,16 +1,17 @@
-export {
-  flagSectorDeferralIneligible,
-  recordCitedVerdict,
-  registerCatalogFact,
-  runDeferralGate,
-  verifyLicenseeQualification,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
-export { CatalogEntry, DeferralVerdict, GateEvaluation, LicenseeRecord, SectorProfile } from './ontology/objects.js';
+export {
+  RepositoryAnchor,
+  LicensedOperatorConceptNode,
+  LicensedOperatorCrosswalkEdge,
+  LicensedOperatorReceipt,
+  LicensedOperatorSchemeEntry,
+  BunruiTaikeiScheme,
+} from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
 export * as $Queries from './ontology/queries.js';
